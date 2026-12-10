@@ -75,7 +75,7 @@ if not db.list_leads():
     db.save_email(
         first["id"], 0,
         "A simple way to streamline customer enquiries",
-        "Hi Taylor,\\n\\nI’m reaching out from Northstar Demo Studio. We help growing businesses explore practical automation for handling enquiries and following up with prospective customers.\\n\\nFor a solar business such as BrightPath Solar, a more organised enquiry workflow could help the team respond consistently and keep opportunities visible.\\n\\nWould you be open to a short 15-minute introductory call?\\n\\nKind regards,\\nJordan Lee\\nNorthstar Demo Studio\\n\\nDEMO DRAFT — fictional company and contact details; do not send."
+        "Hi Taylor,\n\nI’m reaching out from Northstar Demo Studio. We help growing businesses explore practical automation for handling enquiries and following up with prospective customers.\n\nFor a solar business such as BrightPath Solar, a more organised enquiry workflow could help the team respond consistently and keep opportunities visible.\n\nWould you be open to a short 15-minute introductory call?\n\nKind regards,\nJordan Lee\nNorthstar Demo Studio\n\nDEMO DRAFT — fictional company and contact details; do not send."
     )
 print("Recruiter demo workspace initialized at:", DATA_DIR)
 print("Sample companies:", len(db.list_leads()))

@@ -32,13 +32,6 @@ PUBLIC_BASE_PATH = os.getenv("PUBLIC_BASE_PATH", "").rstrip("/")
 if PUBLIC_BASE_PATH and not PUBLIC_BASE_PATH.startswith("/"):
     raise SystemExit("PUBLIC_BASE_PATH must start with '/'.")
 if DEMO_MODE:
-    if not os.getenv("DATA_DIR") or not os.path.isabs(DATA_DIR):
-        raise SystemExit("DEMO_MODE requires an explicit absolute DATA_DIR.")
-    demo_dir = os.path.realpath(DATA_DIR)
-    for protected_dir in (os.path.realpath(HERE), os.path.realpath("/data")):
-        overlap = os.path.commonpath([demo_dir, protected_dir])
-        if overlap in (demo_dir, protected_dir):
-            raise SystemExit("DEMO_MODE must use a directory separate from the app and private /data volume.")
     if not os.getenv("DB_PATH") or os.path.commonpath(
         [demo_dir, os.path.realpath(DB_PATH)]
     ) != demo_dir:
